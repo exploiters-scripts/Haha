@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Color Input</title>
+    <!-- Load Tailwind CSS for simple styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for the Rainbow/Chroma Animation */
+        @keyframes rainbow-background {
+            0% { background-color: #ff0000; }
+            15% { background-color: #ff7f00; }
+            30% { background-color: #ffff00; }
+            45% { background-color: #00ff00; }
+            60% { background-color: #0000ff; }
+            75% { background-color: #4b0082; }
+            90% { background-color: #9400d3; }
+            100% { background-color: #ff0000; }
+        }
+
+        .chroma-active {
+            /* Apply the animation to cycle through colors */
+            animation: rainbow-background 15s infinite alternate ease-in-out;
+            /* Ensure smooth transitions */
+            transition: background-color 0.5s;
+        }
+
+        /* Set default font and ensure page is full size */
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.5s; /* Smooth transition for non-chroma colors */
+            background-color: #1f2937; /* Initial dark background */
+        }
+    </style>
+</head>
+<body>
+
+    <input
+        type="text"
+        id="colorInput"
+        placeholder="Type color or 'chroma' (then press Enter)"
+        class="w-11/12 max-w-sm p-4 text-center text-xl bg-white bg-opacity-90 border-4 border-indigo-500 rounded-full shadow-2xl focus:outline-none focus:ring-4 focus:ring-indigo-300 transition duration-300"
+        onkeypress="handleKeyPress(event)"
+    >
+
+    <script>
+        const body = document.body;
+        const colorInput = document.getElementById('colorInput');
+        const CHROMA_CLASS = 'chroma-active';
+
+        /**
+         * Clears all color-related styles and classes from the body.
+         */
+        function resetBodyStyles() {
+            body.classList.remove(CHROMA_CLASS);
+            body.style.backgroundColor = '';
+        }
+
+        /**
+         * Handles the key press event on the input field.
+         */
+        function handleKeyPress(event) {
+            // Only proceed if the 'Enter' key is pressed
+            if (event.key !== 'Enter') {
+                return;
+            }
+
+            const inputValue = colorInput.value.trim().toLowerCase();
+            resetBodyStyles();
+
+            if (!inputValue) {
+                // If input is empty, revert to default
+                body.style.backgroundColor = '#1f2937';
+                return;
+            }
+
+            // --- Special Chroma/Rainbow Check ---
+            if (inputValue === 'chroma' || inputValue === 'rainbow') {
+                body.classList.add(CHROMA_CLASS);
+            }
+            // --- Standard Color Application ---
+            else {
+                // Try to set the background color to the user's input
+                body.style.backgroundColor = inputValue;
+                
+                // Clear the input to indicate the change was applied
+                colorInput.value = '';
+            }
+        }
+        
+        // Focus the input field when the page loads
+        window.onload = function() {
+            colorInput.focus();
+        };
+
+    </script>
+
+</body>
+</html>
+
